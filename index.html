@@ -55,9 +55,12 @@
   }
   </script>
 
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/outfit/v11/QGYsz_wNahGAdqQ43RhVcIgY.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/plusjakartasans/v10/Y45d028jQ7G3wJ4j8r7T1Hns0gQc.woff2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="styles.css" /></noscript>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -95,9 +98,11 @@
 
   <div class="top-bar">
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 py-2">
-      <div class="flex items-center gap-2 font-medium text-white text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-medium text-white text-xs sm:text-sm flex-wrap">
         <span class="pulse-dot"></span>
-        <span><strong>Agenda abierta hoy en Medellín:</strong> Atención en Taller y a Domicilio · <span class="text-brand-amber font-bold">Asesoramiento sin cargo para cotizar</span></span>
+        <span class="hidden sm:inline"><strong>Agenda abierta hoy en Medellín:</strong></span>
+        <span class="sm:hidden"><strong>Agenda abierta:</strong></span>
+        <span>Atención en Taller y a Domicilio · <span class="text-brand-amber font-bold">Asesoramiento sin cargo</span></span>
       </div>
       <div class="hidden md:flex items-center gap-5 text-white/90 font-semibold">
         <a href="tel:+573193725039" class="hover:text-brand-lime transition-colors flex items-center gap-1.5" data-track="topbar_call">
@@ -259,8 +264,43 @@
               <p class="text-xs text-white/90 font-semibold">de nuestro servicio</p>
             </div>
 
-            <div class="bot-float relative z-10 flex justify-center">
-              <svg viewBox="0 0 360 360" class="w-72 h-72 sm:w-80 sm:h-80 drop-shadow-2xl" role="img" aria-label="Mascota robot de Professional Restart saludando">
+<div class="bot-float relative z-10 flex justify-center">
+              <!-- Mobile: simplified SVG -->
+              <svg class="w-48 h-48 sm:hidden drop-shadow-xl" viewBox="0 0 200 200" role="img" aria-label="Mascota robot de Professional Restart" style="content-visibility: auto;">
+                <circle cx="100" cy="30" r="15" fill="#D5D9E2" stroke="#160A4A" stroke-width="3"/>
+                <rect x="25" y="65" width="20" height="40" rx="8" transform="rotate(10 35 85)" fill="#D5D9E2" stroke="#160A4A" stroke-width="3"/>
+                <rect x="155" y="85" width="20" height="40" rx="8" transform="rotate(10 165 105)" fill="#D5D9E2" stroke="#160A4A" stroke-width="3"/>
+                <g transform="rotate(10 100 90)">
+                  <rect x="38" y="35" width="124" height="105" rx="50" fill="#F2F3F7" stroke="#160A4A" stroke-width="4"/>
+                  <rect x="52" y="48" width="96" height="78" rx="38" fill="#1E1E22"/>
+                  <ellipse cx="78" cy="88" rx="10" ry="12" fill="#F2F3F7"/>
+                  <ellipse cx="122" cy="88" rx="10" ry="12" fill="#F2F3F7"/>
+                  <path d="M88 100 Q100 110 112 100" stroke="#F2F3F7" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </g>
+                <g transform="rotate(10 98 155)">
+                  <rect x="70" y="135" width="55" height="22" rx="8" fill="#1E1E22" stroke="#160A4A" stroke-width="3"/>
+                  <path d="M75 155 L125 155 L120 170 Q98 175 80 170 Z" fill="#F2F3F7" stroke="#160A4A" stroke-width="3"/>
+                </g>
+                <circle cx="58" cy="142" r="12" fill="#D5D9E2" stroke="#160A4A" stroke-width="3"/>
+                <path d="M48 145 Q35 150 30 160" stroke="#1E1E22" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <circle cx="24" cy="163" r="14" fill="#F2F3F7" stroke="#160A4A" stroke-width="3"/>
+                <g class="bot-wave" transform-origin="130 155">
+                  <circle cx="135" cy="150" r="13" fill="#D5D9E2" stroke="#160A4A" stroke-width="3"/>
+                  <circle cx="155" cy="155" r="15" fill="#F2F3F7" stroke="#160A4A" stroke-width="3"/>
+                </g>
+                <path d="M78 160 Q65 175 60 185" stroke="#1E1E22" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <g transform="rotate(30 55 188)">
+                  <rect x="40" y="178" width="28" height="25" rx="10" fill="#F2F3F7" stroke="#160A4A" stroke-width="3"/>
+                  <rect x="38" y="195" width="32" height="9" rx="5" fill="#1E1E22"/>
+                </g>
+                <path d="M102 165 Q95 180 94 190" stroke="#1E1E22" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <g transform="rotate(15 93 193)">
+                  <rect x="80" y="180" width="28" height="25" rx="10" fill="#F2F3F7" stroke="#160A4A" stroke-width="3"/>
+                  <rect x="78" y="197" width="32" height="9" rx="5" fill="#1E1E22"/>
+                </g>
+              </svg>
+              <!-- Desktop: full SVG -->
+              <svg class="hidden sm:block w-72 h-72 sm:w-80 sm:h-80 drop-shadow-2xl" viewBox="0 0 360 360" role="img" aria-label="Mascota robot de Professional Restart saludando" style="content-visibility: auto;">
                 <circle cx="195" cy="48" r="24" fill="#D5D9E2" stroke="#160A4A" stroke-width="5"/>
                 <rect x="44" y="112" width="36" height="68" rx="14" transform="rotate(10 62 146)" fill="#D5D9E2" stroke="#160A4A" stroke-width="5"/>
                 <rect x="282" y="148" width="36" height="68" rx="14" transform="rotate(10 300 182)" fill="#D5D9E2" stroke="#160A4A" stroke-width="5"/>
