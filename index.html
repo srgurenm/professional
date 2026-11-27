@@ -2,12 +2,16 @@
 <html lang="es-CO" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Professional Restart | Servicio Técnico y Reparación de Computadores en Medellín</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
   <meta name="description" content="Soporte técnico especializado y reparación de portátiles y PC en Medellín. Atención en Taller y a Domicilio. Asesoramiento sin cargo para cotizar y garantía total." />
   <meta name="keywords" content="reparación de portátiles Medellín, soporte técnico a domicilio Medellín, mantenimiento preventivo computadores, venta de repuestos portátil, licencias software Colombia" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#160A4A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Professional Restart" />
+  <meta name="format-detection" content="telephone=no" />
 
   <meta property="og:title" content="Professional Restart | Servicio Técnico Especializado en Medellín" />
   <meta property="og:description" content="Reparación, mantenimiento, repuestos y licencias en Taller o a Domicilio en Medellín. Asesoramiento sin cargo y garantía total." />
@@ -1080,8 +1084,8 @@
             </div>
             <iframe
               title="Mapa de cobertura de Professional Restart en Medellín, Colombia"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-75.6350%2C6.1750%2C-75.5350%2C6.2850&layer=mapnik&marker=6.2442%2C-75.5812"
-              class="w-full flex-1 min-h-[300px] border-0"
+              data-src="https://www.openstreetmap.org/export/embed.html?bbox=-75.6350%2C6.1750%2C-75.5350%2C6.2850&layer=mapnik&marker=6.2442%2C-75.5812"
+              class="w-full flex-1 min-h-[300px] border-0 lazy-map"
               loading="lazy"
             ></iframe>
           </div>
@@ -1136,10 +1140,10 @@
               Completa estos datos y te enviaremos tu resumen listo para atención prioritaria.
             </p>
 
-            <form id="quote-form" class="space-y-4" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form id="quote-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="client-name" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-1.5">
+                  <label for="client-name" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-2">
                     Tu nombre *
                   </label>
                   <input
@@ -1147,13 +1151,16 @@
                     name="name"
                     type="text"
                     required
+                    autocomplete="name"
                     placeholder="Ej. Juan Pérez"
-                    class="form-input w-full px-4 py-3.5 rounded-xl font-medium text-sm"
+                    class="form-input w-full px-5 py-4 rounded-xl font-medium text-base"
+                    aria-describedby="name-hint"
                   />
+                  <span id="name-hint" class="sr-only">Ingresa tu nombre completo</span>
                 </div>
 
                 <div>
-                  <label for="client-phone" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-1.5">
+                  <label for="client-phone" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-2">
                     WhatsApp o Teléfono *
                   </label>
                   <input
@@ -1161,39 +1168,49 @@
                     name="phone"
                     type="tel"
                     required
+                    autocomplete="tel"
+                    inputmode="tel"
+                    pattern="[0-9\s\+\-]{10,}"
                     placeholder="Ej. 319 000 0000"
-                    class="form-input w-full px-4 py-3.5 rounded-xl font-medium text-sm"
+                    class="form-input w-full px-5 py-4 rounded-xl font-medium text-base"
+                    aria-describedby="phone-hint"
                   />
+                  <span id="phone-hint" class="sr-only">Ingresa tu número de WhatsApp o teléfono de contacto</span>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
-                  <label for="device-type" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-1.5">
+                  <label for="device-type" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-2">
                     Tipo de equipo
                   </label>
                   <select
                     id="device-type"
                     name="device"
-                    class="form-select w-full px-3.5 py-3.5 rounded-xl font-bold text-sm"
+                    class="form-select w-full px-5 py-4 rounded-xl font-bold text-base"
+                    aria-describedby="device-hint"
                   >
+                    <option value="">Selecciona...</option>
                     <option value="Portátil / Laptop">Portátil / Laptop</option>
                     <option value="PC de Escritorio">PC de Escritorio</option>
                     <option value="All-in-One">All-in-One</option>
                     <option value="MacBook / iMac">MacBook / iMac</option>
                     <option value="Otro / Empresa">Otro / Empresa</option>
                   </select>
+                  <span id="device-hint" class="sr-only">Selecciona el tipo de equipo que necesitas reparar</span>
                 </div>
 
                 <div>
-                  <label for="service-select" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-1.5">
+                  <label for="service-select" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-2">
                     Servicio requerido
                   </label>
                   <select
                     id="service-select"
                     name="service"
-                    class="form-select w-full px-3.5 py-3.5 rounded-xl font-bold text-sm"
+                    class="form-select w-full px-5 py-4 rounded-xl font-bold text-base"
+                    aria-describedby="service-hint"
                   >
+                    <option value="">Selecciona...</option>
                     <option value="Reparación y Diagnóstico">Reparación y Diagnóstico</option>
                     <option value="Mantenimiento Preventivo">Mantenimiento Preventivo</option>
                     <option value="Instalación y Configuración">Instalación y Configuración</option>
@@ -1201,57 +1218,63 @@
                     <option value="Licencias de Software">Licencias de Software</option>
                     <option value="Consultoría y Asesoría">Consultoría y Asesoría</option>
                   </select>
+                  <span id="service-hint" class="sr-only">Selecciona el servicio que necesitas</span>
                 </div>
 
                 <div>
-                  <label for="mode-select" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-1.5">
+                  <label for="mode-select" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-2">
                     Modalidad
                   </label>
                   <select
                     id="mode-select"
                     name="mode"
-                    class="form-select w-full px-3.5 py-3.5 rounded-xl font-bold text-sm"
+                    class="form-select w-full px-5 py-4 rounded-xl font-bold text-base"
+                    aria-describedby="mode-hint"
                   >
+                    <option value="">Selecciona...</option>
                     <option value="Domicilio (Medellín)">Domicilio (Medellín)</option>
                     <option value="Taller Especializado">Taller Especializado</option>
                     <option value="Por definir con asesor">Por definir con asesor</option>
                   </select>
+                  <span id="mode-hint" class="sr-only">Selecciona la modalidad de atención</span>
                 </div>
               </div>
 
               <div>
-                <label for="client-message" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-1.5">
+                <label for="client-message" class="block text-xs font-extrabold uppercase tracking-wider text-brand-indigo mb-2">
                   Cuéntanos brevemente qué necesitas *
                 </label>
                 <textarea
                   id="client-message"
                   name="message"
-                  rows="3"
+                  rows="4"
                   required
                   placeholder="Ej. Mi portátil se calienta mucho y está lento, quisiera cotizar mantenimiento preventivo a domicilio en Laureles."
-                  class="form-textarea w-full px-4 py-3 rounded-xl font-medium text-sm"
+                  class="form-textarea w-full px-5 py-4 rounded-xl font-medium text-base"
+                  aria-describedby="message-hint"
                 ></textarea>
+                <span id="message-hint" class="sr-only">Describe el problema o servicio que necesitas</span>
               </div>
 
-              <div class="flex items-start gap-2.5 pt-1">
+              <div class="flex items-start gap-3 pt-2">
                 <input
                   id="habeas-data"
                   type="checkbox"
                   checked
                   required
-                  class="form-checkbox mt-1 w-4 h-4 rounded"
+                  class="form-checkbox mt-1 w-5 h-5 rounded border-2 border-brand-indigo accent-brand-cobalt"
                 />
-                <label for="habeas-data" class="text-xs text-brand-indigo/75 leading-snug">
+                <label for="habeas-data" class="text-sm text-brand-indigo/75 leading-relaxed">
                   Autorizo el tratamiento de mis datos personales por parte de <strong>Professional Restart</strong> conforme a la Ley 1581 de 2012 (Colombia) únicamente para gestionar mi cotización y soporte técnico.
                 </label>
               </div>
 
-              <div id="form-feedback" class="hidden p-4 rounded-2xl border-2 text-sm font-bold"></div>
+              <div id="form-feedback" class="hidden p-4 rounded-2xl border-2 text-sm font-bold" role="alert" aria-live="polite"></div>
 
-              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <div class="pt-3 flex flex-col sm:flex-row gap-3">
                 <button
                   type="submit"
-                  class="neo-btn flex-1 form-btn-primary font-display font-black text-base py-4 px-6 rounded-2xl cursor-pointer"
+                  class="neo-btn flex-1 form-btn-primary font-display font-black text-base py-4 px-6 rounded-2xl cursor-pointer min-h-[48px]"
                   data-track="form_submit_whatsapp"
                 >
                   Enviar solicitud por WhatsApp →
@@ -1259,7 +1282,7 @@
                 <button
                   type="button"
                   onclick="sendByEmail()"
-                  class="neo-btn form-btn-secondary font-display font-extrabold text-sm py-4 px-5 rounded-2xl cursor-pointer transition-colors"
+                  class="neo-btn form-btn-secondary font-display font-extrabold text-base py-4 px-6 rounded-2xl cursor-pointer transition-colors min-h-[48px]"
                 >
                   ✉️ Enviar por Correo
                 </button>
@@ -1320,8 +1343,9 @@
     type="button"
     onclick="openWhatsApp('Hola Professional Restart, vengo desde su página web y quisiera cotizar un servicio.')"
     aria-label="Contactar por WhatsApp al 319 372 5039"
-    class="floating-whatsapp fixed bottom-5 right-5 z-50 px-4 py-3.5 rounded-full flex items-center gap-2.5 cursor-pointer"
+    class="floating-whatsapp fixed bottom-5 right-5 z-50 px-4 py-3.5 rounded-full flex items-center gap-2.5 cursor-pointer opacity-0 invisible transition-opacity duration-300"
     data-track="floating_whatsapp"
+    id="floating-whatsapp-btn"
   >
     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.326.989.838.838l3.032-.892A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
     <span class="hidden sm:inline text-sm">Cotizar por WhatsApp</span>
@@ -1335,6 +1359,79 @@
   ></div>
 
   <script>
+    // ===== LAZY LOADING & PERFORMANCE OPTIMIZATIONS =====
+    
+    // Lazy load map iframe when near viewport
+    const lazyMap = document.querySelector('.lazy-map');
+    if (lazyMap && 'IntersectionObserver' in window) {
+      const mapObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const iframe = entry.target;
+            iframe.src = iframe.dataset.src;
+            iframe.removeAttribute('data-src');
+            iframe.classList.remove('lazy-map');
+            mapObserver.unobserve(iframe);
+          }
+        });
+      }, { rootMargin: '100px' });
+      mapObserver.observe(lazyMap);
+    } else if (lazyMap) {
+      // Fallback for browsers without IntersectionObserver
+      lazyMap.src = lazyMap.dataset.src;
+      lazyMap.removeAttribute('data-src');
+    }
+
+    // Show floating WhatsApp button after user scrolls or interacts
+    const floatingBtn = document.getElementById('floating-whatsapp-btn');
+    let hasScrolled = false;
+    
+    function showFloatingBtn() {
+      if (!hasScrolled && floatingBtn) {
+        hasScrolled = true;
+        floatingBtn.classList.remove('opacity-0', 'invisible');
+        floatingBtn.classList.add('opacity-100', 'visible');
+        window.removeEventListener('scroll', onScroll, { passive: true });
+        document.removeEventListener('touchstart', onInteraction, { passive: true });
+        document.removeEventListener('mousedown', onInteraction, { passive: true });
+      }
+    }
+    
+    function onScroll() {
+      if (window.scrollY > 200) showFloatingBtn();
+    }
+    
+    function onInteraction() {
+      showFloatingBtn();
+    }
+    
+    // Use passive listeners for better scroll performance
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('touchstart', onInteraction, { passive: true });
+    document.addEventListener('mousedown', onInteraction, { passive: true });
+    
+    // Preload WhatsApp on hover/touch of any CTA
+    document.querySelectorAll('[data-track*="whatsapp"]').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.href = 'https://wa.me/';
+        document.head.appendChild(link);
+      }, { once: true, passive: true });
+    });
+
+    // Defer non-critical analytics/tracking
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => {
+        // Initialize any deferred tracking here
+        console.log('Idle callback: deferred tasks ready');
+      });
+    } else {
+      setTimeout(() => {
+        console.log('Timeout fallback: deferred tasks ready');
+      }, 2000);
+    }
+
     const BUSINESS_WHATSAPP = '573193725039';
     const BUSINESS_EMAIL = 'professionalrestart@gmail.com';
 
